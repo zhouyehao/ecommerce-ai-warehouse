@@ -1,0 +1,19 @@
+# 环境与密钥
+.env
+
+# 原始数据与本地 DuckDB 文件
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# WrenAI 编译产物与本地状态
+ai/wren_project/target/
+ai/wren_project/.wren/
+
+# 临时文件
+*.log
+.DS_Store
