@@ -1,0 +1,40 @@
+name: monthly_business
+base_object: ads_kpi_monthly
+properties:
+  description: "月度经营：GMV、订单、客单价、履约与评价，用于趋势分析和月度对比"
+measures:
+  - name: gmv_total
+    expression: SUM(gmv)
+    type: DOUBLE
+  - name: delivered_orders
+    expression: SUM(delivered_orders)
+    type: BIGINT
+  - name: placed_orders
+    expression: SUM(placed_orders)
+    type: BIGINT
+  - name: aov
+    expression: SUM(gmv) / NULLIF(SUM(delivered_orders), 0)
+    type: DOUBLE
+  - name: late_rate
+    expression: AVG(late_rate)
+    type: DOUBLE
+  - name: bad_review_rate
+    expression: AVG(bad_review_rate)
+    type: DOUBLE
+  - name: avg_delivery_days
+    expression: AVG(avg_delivery_days)
+    type: DOUBLE
+dimensions:
+  - name: stat_year
+    expression: stat_year
+    type: INTEGER
+  - name: stat_quarter
+    expression: stat_quarter
+    type: INTEGER
+time_dimensions:
+  - name: stat_month
+    expression: stat_month
+    type: DATE
+hierarchies:
+  time: [stat_month]
+  calendar: [stat_year, stat_quarter]

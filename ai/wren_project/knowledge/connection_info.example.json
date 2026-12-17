@@ -1,0 +1,8 @@
+{
+  "datasource": "mysql",
+  "host": "localhost",
+  "port": 9030,
+  "database": "olist_dw",
+  "user": "root",
+  "password": ""
+}

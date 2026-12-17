@@ -1,0 +1,7 @@
+relationships:
+  - name: rfm_segment_members
+    models:
+      - ads_customer_rfm
+      - ads_customer_rfm_segment
+    join_type: MANY_TO_ONE
+    condition: ads_customer_rfm.rfm_segment = ads_customer_rfm_segment.rfm_segment

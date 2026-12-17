@@ -1,0 +1,24 @@
+name: category_performance
+base_object: ads_category_perf
+properties:
+  description: "品类经营：GMV、订单、运费占比、评价与履约"
+measures:
+  - name: gmv_total
+    expression: SUM(gmv)
+    type: DOUBLE
+  - name: order_count
+    expression: SUM(order_count)
+    type: BIGINT
+  - name: seller_count
+    expression: SUM(seller_count)
+    type: BIGINT
+  - name: bad_review_rate
+    expression: SUM(bad_review_rate * order_count) / NULLIF(SUM(order_count), 0)
+    type: DOUBLE
+  - name: avg_delivery_days
+    expression: SUM(avg_delivery_days * order_count) / NULLIF(SUM(order_count), 0)
+    type: DOUBLE
+dimensions:
+  - name: category_en
+    expression: category_en
+    type: VARCHAR

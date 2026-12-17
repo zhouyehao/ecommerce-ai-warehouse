@@ -1,0 +1,21 @@
+name: seller_tiers
+base_object: ads_seller_abc
+properties:
+  description: "卖家 ABC 分层：按层/州统计卖家数、GMV 与订单"
+measures:
+  - name: seller_count
+    expression: COUNT(DISTINCT seller_id)
+    type: BIGINT
+  - name: gmv_total
+    expression: SUM(gmv)
+    type: DOUBLE
+  - name: order_count
+    expression: SUM(order_count)
+    type: BIGINT
+dimensions:
+  - name: abc_class
+    expression: abc_class
+    type: VARCHAR
+  - name: seller_state
+    expression: seller_state
+    type: VARCHAR
