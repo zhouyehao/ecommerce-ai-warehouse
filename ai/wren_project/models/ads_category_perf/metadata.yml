@@ -1,0 +1,65 @@
+name: ads_category_perf
+table_reference:
+  schema: olist_dw
+  table: ads_category_perf
+primary_key: category_en
+properties:
+  description: "品类经营表现（74 个品类，窗口 2017-01 ~ 2018-08，delivered 订单）。category_en 为英文品类名，未翻译品类保留葡语原名，缺失归 unknown。"
+columns:
+  - name: category_en
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "英文品类名（如 health_beauty、bed_bath_table）"
+  - name: order_count
+    type: BIGINT
+    properties:
+      description: "包含该品类的有效订单数（跨品类订单会在各品类各计一次）"
+  - name: item_count
+    type: BIGINT
+    properties:
+      description: "商品件数"
+  - name: seller_count
+    type: BIGINT
+    properties:
+      description: "经营该品类的卖家数"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "品类 GMV（BRL）"
+  - name: product_revenue
+    type: DECIMAL
+    properties:
+      description: "商品成交额"
+  - name: freight_revenue
+    type: DECIMAL
+    properties:
+      description: "运费收入"
+  - name: freight_ratio
+    type: DECIMAL
+    properties:
+      description: "运费占比 = 运费 / GMV"
+  - name: avg_item_price
+    type: DECIMAL
+    properties:
+      description: "商品行均价（不含运费）"
+  - name: avg_delivery_days
+    type: DECIMAL
+    properties:
+      description: "平均履约天数"
+  - name: late_rate
+    type: DECIMAL
+    properties:
+      description: "超时率（小数）"
+  - name: avg_review_score
+    type: DECIMAL
+    properties:
+      description: "平均评价分（1~5）"
+  - name: bad_review_rate
+    type: DECIMAL
+    properties:
+      description: "差评率（小数）"
+  - name: gmv_rank
+    type: INTEGER
+    properties:
+      description: "GMV 排名（1 为最高）"

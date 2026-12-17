@@ -1,0 +1,89 @@
+name: ads_ops_overview
+table_reference:
+  schema: olist_dw
+  table: ads_ops_overview
+primary_key: window_start
+properties:
+  description: "经营总览单行快照（统计窗口 2017-01-01 ~ 2018-08-31）。问'整体 GMV / 客单价 / 复购率 / 超时率 / 差评率'时优先使用本模型。"
+columns:
+  - name: window_start
+    type: DATE
+    is_primary_key: true
+    properties:
+      description: "统计窗口开始日期"
+  - name: window_end
+    type: DATE
+    properties:
+      description: "统计窗口结束日期"
+  - name: placed_orders
+    type: BIGINT
+    properties:
+      description: "窗口内全部下单量（含取消、未完成状态）"
+  - name: delivered_orders
+    type: BIGINT
+    properties:
+      description: "有效订单数：order_status = delivered"
+  - name: canceled_orders
+    type: BIGINT
+    properties:
+      description: "取消订单数"
+  - name: cancel_rate
+    type: DECIMAL
+    properties:
+      description: "取消率 = 取消订单 / 下单量，小数（0.0059 表示 0.59%）"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "GMV（成交总额，巴西雷亚尔 BRL）= 有效订单的商品金额 + 运费"
+  - name: product_revenue
+    type: DECIMAL
+    properties:
+      description: "商品成交额"
+  - name: freight_revenue
+    type: DECIMAL
+    properties:
+      description: "运费收入"
+  - name: aov
+    type: DECIMAL
+    properties:
+      description: "客单价 = GMV / 有效订单数"
+  - name: payment_amount
+    type: DECIMAL
+    properties:
+      description: "支付流水总额（对账口径，与 GMV 存在极小差额）"
+  - name: item_count
+    type: BIGINT
+    properties:
+      description: "商品件数"
+  - name: active_customers
+    type: BIGINT
+    properties:
+      description: "去重自然人数（customer_unique_id）"
+  - name: repeat_customers
+    type: BIGINT
+    properties:
+      description: "复购客户数（窗口内有效订单 >= 2 单）"
+  - name: repeat_rate
+    type: DECIMAL
+    properties:
+      description: "复购率 = 复购客户数 / 有效客户数"
+  - name: active_sellers
+    type: BIGINT
+    properties:
+      description: "有成交的活跃卖家数"
+  - name: avg_delivery_days
+    type: DECIMAL
+    properties:
+      description: "平均履约天数（下单到签收）"
+  - name: late_rate
+    type: DECIMAL
+    properties:
+      description: "履约超时率（签收日期晚于承诺送达日期）"
+  - name: avg_review_score
+    type: DECIMAL
+    properties:
+      description: "平均评价分（1~5）"
+  - name: bad_review_rate
+    type: DECIMAL
+    properties:
+      description: "差评率 = 1~2 星评价 / 有评价订单数"

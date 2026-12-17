@@ -1,0 +1,61 @@
+name: ads_seller_abc
+table_reference:
+  schema: olist_dw
+  table: ads_seller_abc
+primary_key: seller_id
+properties:
+  description: "卖家 ABC 分层（2945 个有成交卖家）。按窗口内 GMV 降序累计占比：<=70% 为 A，<=90% 为 B，其余为 C。"
+columns:
+  - name: seller_id
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "卖家 ID（32 位哈希串）"
+  - name: seller_state
+    type: VARCHAR
+    properties:
+      description: "卖家所在州（两位缩写，如 SP、RJ、MG）"
+  - name: order_count
+    type: BIGINT
+    properties:
+      description: "有效订单数"
+  - name: item_count
+    type: BIGINT
+    properties:
+      description: "商品件数"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "卖家 GMV（BRL）"
+  - name: product_revenue
+    type: DECIMAL
+    properties:
+      description: "商品成交额"
+  - name: freight_revenue
+    type: DECIMAL
+    properties:
+      description: "运费收入"
+  - name: first_sale_month
+    type: DATE
+    properties:
+      description: "窗口内首单月份"
+  - name: last_sale_month
+    type: DATE
+    properties:
+      description: "窗口内末单月份"
+  - name: gmv_share
+    type: DECIMAL
+    properties:
+      description: "GMV 占全平台比例（小数）"
+  - name: gmv_cum_share
+    type: DECIMAL
+    properties:
+      description: "按 GMV 降序的累计占比"
+  - name: abc_class
+    type: VARCHAR
+    properties:
+      description: "ABC 分层：A / B / C"
+  - name: gmv_rank
+    type: INTEGER
+    properties:
+      description: "GMV 排名"

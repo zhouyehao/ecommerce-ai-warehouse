@@ -1,0 +1,73 @@
+name: ads_kpi_monthly
+table_reference:
+  schema: olist_dw
+  table: ads_kpi_monthly
+primary_key: stat_month
+properties:
+  description: "月度经营 KPI 宽表（2017-01 ~ 2018-08，共 20 个月）。stat_month 为月初日期；做趋势、环比、峰值、月度对比时使用本模型。"
+columns:
+  - name: stat_month
+    type: DATE
+    is_primary_key: true
+    properties:
+      description: "统计月份（月初日期，如 2018-03-01 表示 2018 年 3 月）"
+  - name: stat_year
+    type: INTEGER
+    properties:
+      description: "年份"
+  - name: stat_quarter
+    type: INTEGER
+    properties:
+      description: "季度（1~4）"
+  - name: placed_orders
+    type: BIGINT
+    properties:
+      description: "当月下单量"
+  - name: delivered_orders
+    type: BIGINT
+    properties:
+      description: "当月有效订单数（delivered）"
+  - name: canceled_orders
+    type: BIGINT
+    properties:
+      description: "当月取消订单数"
+  - name: cancel_rate
+    type: DECIMAL
+    properties:
+      description: "当月取消率（小数）"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "当月 GMV（BRL）"
+  - name: product_revenue
+    type: DECIMAL
+    properties:
+      description: "当月商品成交额"
+  - name: freight_revenue
+    type: DECIMAL
+    properties:
+      description: "当月运费收入"
+  - name: aov
+    type: DECIMAL
+    properties:
+      description: "当月客单价"
+  - name: payment_amount
+    type: DECIMAL
+    properties:
+      description: "当月支付流水总额"
+  - name: avg_delivery_days
+    type: DECIMAL
+    properties:
+      description: "当月平均履约天数"
+  - name: late_rate
+    type: DECIMAL
+    properties:
+      description: "当月超时率（小数）"
+  - name: avg_review_score
+    type: DECIMAL
+    properties:
+      description: "当月平均评价分"
+  - name: bad_review_rate
+    type: DECIMAL
+    properties:
+      description: "当月差评率（小数）"
