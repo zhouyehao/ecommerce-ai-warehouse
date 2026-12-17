@@ -1,0 +1,906 @@
+[
+  {
+    "id": "Q01",
+    "category": "overview",
+    "difficulty": "easy",
+    "question": "统计窗口内整体 GMV 是多少？",
+    "expected_sql": "SELECT ROUND(gmv, 2) AS gmv FROM ads_ops_overview",
+    "status": "PASS",
+    "columns": [
+      "gmv"
+    ],
+    "rows": [
+      [
+        15373120.01
+      ]
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "overview",
+    "difficulty": "easy",
+    "question": "整体有效订单数、客单价、复购率分别是多少？",
+    "expected_sql": "SELECT delivered_orders, aov, repeat_rate FROM ads_ops_overview",
+    "status": "PASS",
+    "columns": [
+      "delivered_orders",
+      "aov",
+      "repeat_rate"
+    ],
+    "rows": [
+      [
+        96211,
+        159.79,
+        0.03
+      ]
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "overview",
+    "difficulty": "easy",
+    "question": "整体超时率、平均评分、差评率是多少？",
+    "expected_sql": "SELECT late_rate, avg_review_score, bad_review_rate FROM ads_ops_overview",
+    "status": "PASS",
+    "columns": [
+      "late_rate",
+      "avg_review_score",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        0.0679,
+        4.14,
+        0.1314
+      ]
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "overview",
+    "difficulty": "medium",
+    "question": "整体下单量、取消率、活跃卖家数和活跃客户数是多少？",
+    "expected_sql": "SELECT placed_orders, cancel_rate, active_sellers, active_customers FROM ads_ops_overview",
+    "status": "PASS",
+    "columns": [
+      "placed_orders",
+      "cancel_rate",
+      "active_sellers",
+      "active_customers"
+    ],
+    "rows": [
+      [
+        99092,
+        0.0059,
+        2945,
+        93104
+      ]
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "monthly",
+    "difficulty": "easy",
+    "question": "2018 年 3 月的 GMV、超时率和差评率是多少？",
+    "expected_sql": "SELECT gmv, late_rate, bad_review_rate FROM ads_kpi_monthly WHERE stat_month = DATE '2018-03-01'",
+    "status": "PASS",
+    "columns": [
+      "gmv",
+      "late_rate",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        1120598.24,
+        0.1896,
+        0.2168
+      ]
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "monthly",
+    "difficulty": "medium",
+    "question": "2018 年各季度的 GMV 合计是多少？",
+    "expected_sql": "SELECT stat_quarter, ROUND(SUM(gmv), 2) AS gmv FROM ads_kpi_monthly WHERE stat_year = 2018 GROUP BY stat_quarter ORDER BY stat_quarter",
+    "status": "PASS",
+    "columns": [
+      "stat_quarter",
+      "gmv"
+    ],
+    "rows": [
+      [
+        1,
+        3164654.11
+      ],
+      [
+        2,
+        3273631.74
+      ],
+      [
+        3,
+        2013298.92
+      ]
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "monthly",
+    "difficulty": "easy",
+    "question": "GMV 最高的月份是哪个月，GMV 是多少？",
+    "expected_sql": "SELECT stat_month, gmv FROM ads_kpi_monthly ORDER BY gmv DESC LIMIT 1",
+    "status": "PASS",
+    "columns": [
+      "stat_month",
+      "gmv"
+    ],
+    "rows": [
+      [
+        "2017-11-01",
+        1153364.2
+      ]
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "monthly",
+    "difficulty": "easy",
+    "question": "2018 年 1-8 月累计 GMV 是多少？",
+    "expected_sql": "SELECT ROUND(SUM(gmv), 2) AS gmv_2018_ytd FROM ads_kpi_monthly WHERE stat_year = 2018",
+    "status": "PASS",
+    "columns": [
+      "gmv_2018_ytd"
+    ],
+    "rows": [
+      [
+        8451584.77
+      ]
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "monthly",
+    "difficulty": "medium",
+    "question": "超时率最高的 3 个月份及其超时率、差评率？",
+    "expected_sql": "SELECT stat_month, late_rate, bad_review_rate FROM ads_kpi_monthly ORDER BY late_rate DESC LIMIT 3",
+    "status": "PASS",
+    "columns": [
+      "stat_month",
+      "late_rate",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        "2018-03-01",
+        0.1896,
+        0.2168
+      ],
+      [
+        "2018-02-01",
+        0.1413,
+        0.1982
+      ],
+      [
+        "2017-11-01",
+        0.124,
+        0.1693
+      ]
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "monthly",
+    "difficulty": "medium",
+    "question": "平均履约天数最短的 3 个月份是哪几个月？",
+    "expected_sql": "SELECT stat_month, avg_delivery_days, late_rate FROM ads_kpi_monthly ORDER BY avg_delivery_days ASC LIMIT 3",
+    "status": "PASS",
+    "columns": [
+      "stat_month",
+      "avg_delivery_days",
+      "late_rate"
+    ],
+    "rows": [
+      [
+        "2018-08-01",
+        7.66,
+        0.0619
+      ],
+      [
+        "2018-07-01",
+        8.89,
+        0.0338
+      ],
+      [
+        "2018-06-01",
+        9.16,
+        0.0116
+      ]
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "category",
+    "difficulty": "easy",
+    "question": "GMV 最高的前 5 个品类及 GMV？",
+    "expected_sql": "SELECT category_en, gmv FROM ads_category_perf ORDER BY gmv DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "category_en",
+      "gmv"
+    ],
+    "rows": [
+      [
+        "health_beauty",
+        1407759.78
+      ],
+      [
+        "watches_gifts",
+        1261539.41
+      ],
+      [
+        "bed_bath_table",
+        1224602.68
+      ],
+      [
+        "sports_leisure",
+        1115766.15
+      ],
+      [
+        "computers_accessories",
+        1031861.93
+      ]
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "category",
+    "difficulty": "medium",
+    "question": "订单数不少于 100 的品类中，平均评分最低的 5 个品类？",
+    "expected_sql": "SELECT category_en, avg_review_score, bad_review_rate FROM ads_category_perf WHERE order_count >= 100 ORDER BY avg_review_score ASC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "category_en",
+      "avg_review_score",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        "office_furniture",
+        3.65,
+        0.2188
+      ],
+      [
+        "audio",
+        3.82,
+        0.2225
+      ],
+      [
+        "fashion_male_clothing",
+        3.82,
+        0.2286
+      ],
+      [
+        "home_confort",
+        3.88,
+        0.1888
+      ],
+      [
+        "fixed_telephony",
+        3.95,
+        0.1787
+      ]
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "category",
+    "difficulty": "medium",
+    "question": "订单数不少于 500 的品类中，差评率最高的 5 个品类？",
+    "expected_sql": "SELECT category_en, order_count, bad_review_rate FROM ads_category_perf WHERE order_count >= 500 ORDER BY bad_review_rate DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "category_en",
+      "order_count",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        "office_furniture",
+        1248,
+        0.2188
+      ],
+      [
+        "unknown",
+        1390,
+        0.1806
+      ],
+      [
+        "bed_bath_table",
+        9267,
+        0.1656
+      ],
+      [
+        "furniture_decor",
+        6258,
+        0.1568
+      ],
+      [
+        "computers_accessories",
+        6518,
+        0.1474
+      ]
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "category",
+    "difficulty": "medium",
+    "question": "平均履约天数最长的 5 个品类？",
+    "expected_sql": "SELECT category_en, avg_delivery_days, late_rate FROM ads_category_perf ORDER BY avg_delivery_days DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "category_en",
+      "avg_delivery_days",
+      "late_rate"
+    ],
+    "rows": [
+      [
+        "office_furniture",
+        20.5,
+        0.0809
+      ],
+      [
+        "fashion_shoes",
+        15.7,
+        0.047
+      ],
+      [
+        "christmas_supplies",
+        15.3,
+        0.08
+      ],
+      [
+        "security_and_services",
+        15.0,
+        0.0
+      ],
+      [
+        "home_comfort_2",
+        14.46,
+        0.125
+      ]
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "category",
+    "difficulty": "medium",
+    "question": "运费占比最高的 5 个品类？",
+    "expected_sql": "SELECT category_en, freight_ratio, gmv FROM ads_category_perf ORDER BY freight_ratio DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "category_en",
+      "freight_ratio",
+      "gmv"
+    ],
+    "rows": [
+      [
+        "home_comfort_2",
+        0.3505,
+        1170.58
+      ],
+      [
+        "flowers",
+        0.3058,
+        1598.91
+      ],
+      [
+        "diapers_and_hygiene",
+        0.2793,
+        1895.2
+      ],
+      [
+        "furniture_mattress_and_upholstery",
+        0.2678,
+        5904.75
+      ],
+      [
+        "christmas_supplies",
+        0.2675,
+        11928.75
+      ]
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "category",
+    "difficulty": "hard",
+    "question": "GMV 前 10 的品类合计贡献了全平台 GMV 的百分之多少？",
+    "expected_sql": "WITH top10 AS (SELECT gmv FROM ads_category_perf ORDER BY gmv DESC LIMIT 10) SELECT ROUND(SUM(gmv) / (SELECT SUM(gmv) FROM ads_category_perf), 4) AS top10_gmv_share FROM top10",
+    "status": "PASS",
+    "columns": [
+      "top10_gmv_share"
+    ],
+    "rows": [
+      [
+        0.6242
+      ]
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "seller",
+    "difficulty": "medium",
+    "question": "卖家 ABC 各分层的卖家数、GMV 及 GMV 占比？",
+    "expected_sql": "SELECT abc_class, COUNT(*) AS sellers, ROUND(SUM(gmv), 2) AS gmv, ROUND(SUM(gmv) / (SELECT SUM(gmv) FROM ads_seller_abc), 4) AS gmv_share FROM ads_seller_abc GROUP BY abc_class ORDER BY abc_class",
+    "status": "PASS",
+    "columns": [
+      "abc_class",
+      "sellers",
+      "gmv",
+      "gmv_share"
+    ],
+    "rows": [
+      [
+        "A",
+        349,
+        10751611.57,
+        0.6994
+      ],
+      [
+        "B",
+        559,
+        3082223.09,
+        0.2005
+      ],
+      [
+        "C",
+        2037,
+        1539285.35,
+        0.1001
+      ]
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "seller",
+    "difficulty": "medium",
+    "question": "A 类卖家的 GMV 最低门槛是多少？",
+    "expected_sql": "SELECT ROUND(MIN(gmv), 2) AS min_a_class_gmv FROM ads_seller_abc WHERE abc_class = 'A'",
+    "status": "PASS",
+    "columns": [
+      "min_a_class_gmv"
+    ],
+    "rows": [
+      [
+        9779.46
+      ]
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "seller",
+    "difficulty": "easy",
+    "question": "卖家所在州中，卖家数最多且 GMV 最高的 5 个州？",
+    "expected_sql": "SELECT seller_state, COUNT(*) AS sellers, ROUND(SUM(gmv), 2) AS gmv FROM ads_seller_abc GROUP BY seller_state ORDER BY gmv DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "seller_state",
+      "sellers",
+      "gmv"
+    ],
+    "rows": [
+      [
+        "SP",
+        1751,
+        9931007.1
+      ],
+      [
+        "PR",
+        334,
+        1417683.87
+      ],
+      [
+        "MG",
+        235,
+        1182095.92
+      ],
+      [
+        "RJ",
+        161,
+        903925.71
+      ],
+      [
+        "SC",
+        184,
+        716638.4
+      ]
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "seller",
+    "difficulty": "medium",
+    "question": "GMV 排名前 10 的卖家合计占全平台 GMV 的比例？",
+    "expected_sql": "SELECT ROUND(SUM(gmv_share), 4) AS top10_gmv_share FROM ads_seller_abc WHERE gmv_rank <= 10",
+    "status": "PASS",
+    "columns": [
+      "top10_gmv_share"
+    ],
+    "rows": [
+      [
+        0.1296
+      ]
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "state",
+    "difficulty": "medium",
+    "question": "超时率超过 10% 的州有哪些，按超时率从高到低？",
+    "expected_sql": "SELECT customer_state, order_count, late_rate, bad_review_rate FROM ads_delivery_sla_state WHERE late_rate > 0.10 ORDER BY late_rate DESC",
+    "status": "PASS",
+    "columns": [
+      "customer_state",
+      "order_count",
+      "late_rate",
+      "bad_review_rate"
+    ],
+    "rows": [
+      [
+        "AL",
+        396,
+        0.2146,
+        0.2197
+      ],
+      [
+        "MA",
+        713,
+        0.1753,
+        0.2048
+      ],
+      [
+        "SE",
+        332,
+        0.1536,
+        0.1928
+      ],
+      [
+        "PI",
+        475,
+        0.1389,
+        0.1663
+      ],
+      [
+        "CE",
+        1273,
+        0.1383,
+        0.1744
+      ],
+      [
+        "RR",
+        40,
+        0.125,
+        0.15
+      ],
+      [
+        "BA",
+        3253,
+        0.1217,
+        0.1761
+      ],
+      [
+        "RJ",
+        12310,
+        0.1214,
+        0.1876
+      ],
+      [
+        "PA",
+        942,
+        0.1125,
+        0.1858
+      ],
+      [
+        "ES",
+        1992,
+        0.1074,
+        0.1471
+      ],
+      [
+        "PB",
+        516,
+        0.1047,
+        0.1531
+      ]
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "state",
+    "difficulty": "medium",
+    "question": "订单量最大的 5 个州及订单占比？",
+    "expected_sql": "SELECT customer_state, order_count, ROUND(order_count / (SELECT SUM(order_count) FROM ads_delivery_sla_state), 4) AS order_share FROM ads_delivery_sla_state ORDER BY order_count DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "customer_state",
+      "order_count",
+      "order_share"
+    ],
+    "rows": [
+      [
+        "SP",
+        40406,
+        0.42
+      ],
+      [
+        "RJ",
+        12310,
+        0.1279
+      ],
+      [
+        "MG",
+        11319,
+        0.1176
+      ],
+      [
+        "RS",
+        5328,
+        0.0554
+      ],
+      [
+        "PR",
+        4903,
+        0.051
+      ]
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "state",
+    "difficulty": "easy",
+    "question": "SP 州的订单数、平均履约天数、超时率、差评率和 GMV？",
+    "expected_sql": "SELECT order_count, avg_delivery_days, late_rate, bad_review_rate, gmv FROM ads_delivery_sla_state WHERE customer_state = 'SP'",
+    "status": "PASS",
+    "columns": [
+      "order_count",
+      "avg_delivery_days",
+      "late_rate",
+      "bad_review_rate",
+      "gmv"
+    ],
+    "rows": [
+      [
+        40406,
+        8.68,
+        0.045,
+        0.1097,
+        5755999.76
+      ]
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "state",
+    "difficulty": "medium",
+    "question": "平均履约天数最长的 5 个州，实际时效与承诺时效差多少天？",
+    "expected_sql": "SELECT customer_state, avg_delivery_days, avg_promised_days, ROUND(avg_promised_days - avg_delivery_days, 2) AS buffer_days, late_rate FROM ads_delivery_sla_state ORDER BY avg_delivery_days DESC LIMIT 5",
+    "status": "PASS",
+    "columns": [
+      "customer_state",
+      "avg_delivery_days",
+      "avg_promised_days",
+      "buffer_days",
+      "late_rate"
+    ],
+    "rows": [
+      [
+        "RR",
+        29.85,
+        46.13,
+        16.28,
+        0.125
+      ],
+      [
+        "AP",
+        27.18,
+        46.87,
+        19.69,
+        0.0299
+      ],
+      [
+        "AM",
+        26.36,
+        45.92,
+        19.56,
+        0.0276
+      ],
+      [
+        "AL",
+        24.48,
+        33.12,
+        8.64,
+        0.2146
+      ],
+      [
+        "PA",
+        23.71,
+        37.67,
+        13.96,
+        0.1125
+      ]
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "rfm",
+    "difficulty": "easy",
+    "question": "RFM 各分层的客户数、GMV 和 GMV 占比？",
+    "expected_sql": "SELECT rfm_segment, customer_count, gmv, gmv_share FROM ads_customer_rfm_segment ORDER BY gmv DESC",
+    "status": "PASS",
+    "columns": [
+      "rfm_segment",
+      "customer_count",
+      "gmv",
+      "gmv_share"
+    ],
+    "rows": [
+      [
+        "核心客户",
+        15075,
+        4669230.81,
+        0.3037
+      ],
+      [
+        "流失预警",
+        14491,
+        4492726.86,
+        0.2922
+      ],
+      [
+        "一般客户",
+        18621,
+        2913836.86,
+        0.1895
+      ],
+      [
+        "沉睡客户",
+        22751,
+        1659817.23,
+        0.108
+      ],
+      [
+        "潜力客户",
+        22166,
+        1637508.25,
+        0.1065
+      ]
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "rfm",
+    "difficulty": "medium",
+    "question": "核心客户和流失预警两个分层合计的客户占比与 GMV 占比？",
+    "expected_sql": "SELECT ROUND(SUM(customer_share), 4) AS customer_share, ROUND(SUM(gmv_share), 4) AS gmv_share FROM ads_customer_rfm_segment WHERE rfm_segment IN ('核心客户', '流失预警')",
+    "status": "PASS",
+    "columns": [
+      "customer_share",
+      "gmv_share"
+    ],
+    "rows": [
+      [
+        0.3175,
+        0.5959
+      ]
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "rfm",
+    "difficulty": "medium",
+    "question": "各 RFM 分层的平均最近购买间隔天数，从长到短排序？",
+    "expected_sql": "SELECT rfm_segment, ROUND(AVG(recency_days), 1) AS avg_recency_days FROM ads_customer_rfm GROUP BY rfm_segment ORDER BY avg_recency_days DESC",
+    "status": "PASS",
+    "columns": [
+      "rfm_segment",
+      "avg_recency_days"
+    ],
+    "rows": [
+      [
+        "沉睡客户",
+        395.7
+      ],
+      [
+        "流失预警",
+        392.8
+      ],
+      [
+        "一般客户",
+        221.7
+      ],
+      [
+        "核心客户",
+        93.4
+      ],
+      [
+        "潜力客户",
+        92.1
+      ]
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "rfm",
+    "difficulty": "medium",
+    "question": "复购客户（有效订单数 >= 2）有多少人？",
+    "expected_sql": "SELECT COUNT(*) AS repeat_customers FROM ads_customer_rfm WHERE order_count >= 2",
+    "status": "PASS",
+    "columns": [
+      "repeat_customers"
+    ],
+    "rows": [
+      [
+        2789
+      ]
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "rfm",
+    "difficulty": "hard",
+    "question": "流失预警分层中，购买过 2 单及以上的客户有多少人、贡献多少 GMV？",
+    "expected_sql": "SELECT COUNT(*) AS customers, ROUND(SUM(total_gmv), 2) AS gmv FROM ads_customer_rfm WHERE rfm_segment = '流失预警' AND order_count >= 2",
+    "status": "PASS",
+    "columns": [
+      "customers",
+      "gmv"
+    ],
+    "rows": [
+      [
+        757,
+        270781.31
+      ]
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "payment",
+    "difficulty": "easy",
+    "question": "各支付方式的订单占比、金额占比和平均分期数？",
+    "expected_sql": "SELECT primary_payment_type, order_share, amount_share, avg_installments FROM ads_payment_mix ORDER BY order_count DESC",
+    "status": "PASS",
+    "columns": [
+      "primary_payment_type",
+      "order_share",
+      "amount_share",
+      "avg_installments"
+    ],
+    "rows": [
+      [
+        "credit_card",
+        0.7548,
+        0.7846,
+        3.55
+      ],
+      [
+        "boleto",
+        0.1989,
+        0.1797,
+        1.0
+      ],
+      [
+        "voucher",
+        0.0309,
+        0.0222,
+        1.15
+      ],
+      [
+        "debit_card",
+        0.0154,
+        0.0135,
+        1.0
+      ]
+    ]
+  }
+]
