@@ -1,0 +1,177 @@
+# ============================================================
+# Olist 电商数仓 + AI 问数 —— Docker 全栈编排
+#   mysql        源数据 ODS 落库（MySQL 8.0）
+#   doris-fe/be  数仓引擎（Apache Doris，单机 FE + BE）
+#   airflow      调度：下载 -> 装载 MySQL -> 建表 -> SeaTunnel 同步 -> DWD/DWS/ADS -> 数据质量
+#   superset     BI 看板（连接 Doris）
+#
+# 使用：cp .env.example .env && docker compose up -d --build
+# 说明：Doris FE/BE 使用独立网络 doris-internal 与静态 IP（官方镜像要求 FE_SERVERS 可互通）。
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: olist-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --local-infile=1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-olist_root_2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-olist_ods}
+    ports:
+      - "${MYSQL_HOST_PORT:-13306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - default
+
+  doris-fe:
+    image: apache/doris:fe-${DORIS_VERSION:-2.1.7}
+    container_name: olist-doris-fe
+    restart: unless-stopped
+    environment:
+      FE_SERVERS: fe1:172.20.80.2:9010
+      FE_ID: "1"
+    ports:
+      - "8030:8030"
+      - "9030:9030"
+    volumes:
+      - doris-fe-log:/opt/apache-doris/fe/log
+    networks:
+      default: {}
+      doris-internal:
+        ipv4_address: 172.20.80.2
+
+  doris-be:
+    image: apache/doris:be-${DORIS_VERSION:-2.1.7}
+    container_name: olist-doris-be
+    restart: unless-stopped
+    depends_on:
+      - doris-fe
+    environment:
+      FE_SERVERS: fe1:172.20.80.2:9010
+      BE_ADDR: 172.20.80.3:9050
+    ports:
+      - "8040:8040"
+    volumes:
+      - doris-be-storage:/opt/apache-doris/be/storage
+      - doris-be-log:/opt/apache-doris/be/log
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    networks:
+      default: {}
+      doris-internal:
+        ipv4_address: 172.20.80.3
+
+  airflow-scheduler:
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+      args:
+        AIRFLOW_VERSION: ${AIRFLOW_VERSION:-2.10.5}
+        SEATUNNEL_VERSION: ${SEATUNNEL_VERSION:-2.3.8}
+    container_name: olist-airflow
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      doris-fe:
+        condition: service_started
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Shanghai
+      PYTHONPATH: /opt/airflow/project
+      OLIST_RAW_DIR: /opt/airflow/project/data/raw
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-olist_root_2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-olist_ods}
+      DORIS_FE_HOST: doris-fe
+      DORIS_QUERY_PORT: "9030"
+      DORIS_DB: ${DORIS_DB:-olist_dw}
+      DORIS_USER: ${DORIS_USER:-root}
+      DORIS_PASSWORD: ${DORIS_PASSWORD:-}
+      SEATUNNEL_HOME: /opt/seatunnel
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER:-admin}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-admin}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./:/opt/airflow/project
+      - airflow-data:/opt/airflow
+    command: >
+      bash -c "airflow db migrate &&
+      (airflow users create --username $${AIRFLOW_ADMIN_USER} --password $${AIRFLOW_ADMIN_PASSWORD}
+        --firstname Admin --lastname User --role Admin --email admin@olist.local || true) &&
+      airflow standalone"
+    networks:
+      - default
+
+  superset:
+    build:
+      context: .
+      dockerfile: docker/superset/Dockerfile
+      args:
+        SUPERSET_VERSION: ${SUPERSET_VERSION:-4.1.1}
+    container_name: olist-superset
+    restart: unless-stopped
+    depends_on:
+      doris-fe:
+        condition: service_started
+    environment:
+      PYTHONPATH: /app/pythonpath
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-please_change_me_to_a_long_random_string}
+      SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER:-admin}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@olist.local}
+      SUPERSET_URL: http://localhost:8088
+      DORIS_FE_HOST: doris-fe
+      DORIS_QUERY_PORT: "9030"
+      DORIS_DB: ${DORIS_DB:-olist_dw}
+      DORIS_USER: ${DORIS_USER:-root}
+      DORIS_PASSWORD: ${DORIS_PASSWORD:-}
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./:/app/project
+      - ./docker/superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - superset-home:/app/superset_home
+    command: >
+      bash -c "superset db upgrade &&
+      (superset fab create-admin --username $${SUPERSET_ADMIN_USER} --password $${SUPERSET_ADMIN_PASSWORD}
+        --firstname Admin --lastname User --email $${SUPERSET_ADMIN_EMAIL} || true) &&
+      superset init &&
+      superset run -h 0.0.0.0 -p 8088"
+    networks:
+      - default
+
+volumes:
+  mysql-data:
+  doris-fe-log:
+  doris-be-storage:
+  doris-be-log:
+  airflow-data:
+  superset-home:
+
+networks:
+  default:
+    name: olist-ai-dw-net
+  doris-internal:
+    name: olist-doris-internal
+    ipam:
+      config:
+        - subnet: 172.20.80.0/24
