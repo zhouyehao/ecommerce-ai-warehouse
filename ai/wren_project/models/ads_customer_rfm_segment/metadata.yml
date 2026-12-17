@@ -1,0 +1,41 @@
+name: ads_customer_rfm_segment
+table_reference:
+  schema: olist_dw
+  table: ads_customer_rfm_segment
+primary_key: rfm_segment
+properties:
+  description: "RFM 分层汇总（5 个分层）的客户数、GMV、占比与均值。问'各客户分层贡献多少 GMV'优先使用本模型。"
+columns:
+  - name: rfm_segment
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "RFM 分层名称"
+  - name: customer_count
+    type: BIGINT
+    properties:
+      description: "分层客户数"
+  - name: customer_share
+    type: DECIMAL
+    properties:
+      description: "客户数占比（小数）"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "分层累计 GMV（BRL）"
+  - name: gmv_share
+    type: DECIMAL
+    properties:
+      description: "GMV 占比（小数）"
+  - name: avg_recency_days
+    type: DECIMAL
+    properties:
+      description: "平均最近购买间隔天数"
+  - name: avg_order_count
+    type: DECIMAL
+    properties:
+      description: "人均订单数"
+  - name: avg_total_gmv
+    type: DECIMAL
+    properties:
+      description: "人均 GMV"

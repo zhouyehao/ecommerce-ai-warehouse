@@ -1,0 +1,56 @@
+name: ads_customer_rfm
+table_reference:
+  schema: olist_dw
+  table: ads_customer_rfm
+primary_key: customer_unique_id
+properties:
+  description: "客户 RFM 明细（93,104 个自然人客户，快照日 2018-09-01）。R/F/M 各为 1~5 分，5 最好；分层为 核心客户 / 潜力客户 / 流失预警 / 沉睡客户 / 一般客户。"
+columns:
+  - name: customer_unique_id
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "自然人客户唯一标识（one_id）"
+  - name: first_order_date
+    type: DATE
+    properties:
+      description: "窗口内首次购买日期"
+  - name: last_order_date
+    type: DATE
+    properties:
+      description: "窗口内最近一次购买日期"
+  - name: recency_days
+    type: INTEGER
+    properties:
+      description: "距快照日 2018-09-01 的天数，越小越活跃"
+  - name: order_count
+    type: BIGINT
+    properties:
+      description: "窗口内有效订单数"
+  - name: total_gmv
+    type: DECIMAL
+    properties:
+      description: "窗口内累计 GMV（BRL）"
+  - name: avg_order_value
+    type: DECIMAL
+    properties:
+      description: "客单价"
+  - name: r_score
+    type: INTEGER
+    properties:
+      description: "R 得分（1~5，5=最近有购买）"
+  - name: f_score
+    type: INTEGER
+    properties:
+      description: "F 得分（1~5，5=购买频次最高）"
+  - name: m_score
+    type: INTEGER
+    properties:
+      description: "M 得分（1~5，5=消费金额最高）"
+  - name: rfm_segment
+    type: VARCHAR
+    properties:
+      description: "RFM 分层：核心客户 / 潜力客户 / 流失预警 / 沉睡客户 / 一般客户"
+  - name: segment_info
+    type: ads_customer_rfm_segment
+    relationship: rfm_segment_members

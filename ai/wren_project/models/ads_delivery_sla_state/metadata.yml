@@ -1,0 +1,41 @@
+name: ads_delivery_sla_state
+table_reference:
+  schema: olist_dw
+  table: ads_delivery_sla_state
+primary_key: customer_state
+properties:
+  description: "各客户州履约 SLA（27 个州/联邦区，窗口 2017-01 ~ 2018-08）。customer_state 为巴西州缩写（SP=圣保罗、RJ=里约、MG=米纳斯等）。"
+columns:
+  - name: customer_state
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "客户所在州缩写"
+  - name: order_count
+    type: BIGINT
+    properties:
+      description: "有效订单数"
+  - name: avg_delivery_days
+    type: DECIMAL
+    properties:
+      description: "平均实际履约天数（下单到签收）"
+  - name: avg_promised_days
+    type: DECIMAL
+    properties:
+      description: "平均承诺时效（下单到承诺送达日）"
+  - name: late_rate
+    type: DECIMAL
+    properties:
+      description: "超时率（小数）"
+  - name: avg_review_score
+    type: DECIMAL
+    properties:
+      description: "平均评价分（1~5）"
+  - name: bad_review_rate
+    type: DECIMAL
+    properties:
+      description: "差评率（小数）"
+  - name: gmv
+    type: DECIMAL
+    properties:
+      description: "该州客户贡献的 GMV（BRL）"

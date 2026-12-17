@@ -1,0 +1,33 @@
+name: ads_payment_mix
+table_reference:
+  schema: olist_dw
+  table: ads_payment_mix
+primary_key: primary_payment_type
+properties:
+  description: "支付方式结构（按订单主支付方式，窗口 2017-01 ~ 2018-08）。primary_payment_type：credit_card 信用卡、boleto 银行票据、voucher 代金券、debit_card 借记卡。"
+columns:
+  - name: primary_payment_type
+    type: VARCHAR
+    is_primary_key: true
+    properties:
+      description: "主支付方式"
+  - name: order_count
+    type: BIGINT
+    properties:
+      description: "订单数"
+  - name: order_share
+    type: DECIMAL
+    properties:
+      description: "订单数占比（小数）"
+  - name: payment_amount
+    type: DECIMAL
+    properties:
+      description: "支付金额（BRL）"
+  - name: amount_share
+    type: DECIMAL
+    properties:
+      description: "支付金额占比（小数）"
+  - name: avg_installments
+    type: DECIMAL
+    properties:
+      description: "平均最大分期数"
