@@ -1,0 +1,50 @@
+{
+  "description": "MySQL ODS 表 -> Doris ODS 表同步清单（列顺序与两端 DDL 完全一致）",
+  "tables": [
+    {
+      "mysql_table": "olist_orders",
+      "doris_table": "ods_olist_orders",
+      "columns": ["order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date"]
+    },
+    {
+      "mysql_table": "olist_order_items",
+      "doris_table": "ods_olist_order_items",
+      "columns": ["order_id", "order_item_id", "product_id", "seller_id", "shipping_limit_date", "price", "freight_value"]
+    },
+    {
+      "mysql_table": "olist_order_payments",
+      "doris_table": "ods_olist_order_payments",
+      "columns": ["order_id", "payment_sequential", "payment_type", "payment_installments", "payment_value"]
+    },
+    {
+      "mysql_table": "olist_order_reviews",
+      "doris_table": "ods_olist_order_reviews",
+      "columns": ["review_id", "order_id", "review_score", "review_comment_title", "review_comment_message", "review_creation_date", "review_answer_timestamp"]
+    },
+    {
+      "mysql_table": "olist_customers",
+      "doris_table": "ods_olist_customers",
+      "columns": ["customer_id", "customer_unique_id", "customer_zip_code_prefix", "customer_city", "customer_state"]
+    },
+    {
+      "mysql_table": "olist_products",
+      "doris_table": "ods_olist_products",
+      "columns": ["product_id", "product_category_name", "product_name_lenght", "product_description_lenght", "product_photos_qty", "product_weight_g", "product_length_cm", "product_height_cm", "product_width_cm"]
+    },
+    {
+      "mysql_table": "olist_sellers",
+      "doris_table": "ods_olist_sellers",
+      "columns": ["seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"]
+    },
+    {
+      "mysql_table": "product_category_name_translation",
+      "doris_table": "ods_product_category_name_translation",
+      "columns": ["product_category_name", "product_category_name_english"]
+    },
+    {
+      "mysql_table": "dim_date",
+      "doris_table": "ods_dim_date",
+      "columns": ["dt", "cal_year", "cal_quarter", "cal_month", "cal_day", "ym"]
+    }
+  ]
+}
