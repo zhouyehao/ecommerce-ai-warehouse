@@ -1,0 +1,33 @@
+# GitHub Actions：在干净环境里从零跑通「下载 Olist -> DuckDB 四层数仓 -> 58 项 DQ -> 30 题黄金评测」
+# 不需要 Docker / MySQL / Doris：整条链路只用 Python + DuckDB（约 2~4 分钟）
+name: local-dw-ci
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install DuckDB
+        run: pip install duckdb
+
+      - name: Download Olist raw data (size + MD5 verified)
+        run: python -m ingestion.download_olist
+
+      - name: Build ODS -> DWD -> DWS -> ADS in DuckDB and run 58 DQ checks
+        run: python local/run_local.py
+
+      - name: Run 30 golden NL->SQL evaluation questions
+        run: python ai/eval/run_golden_eval.py
